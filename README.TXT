@@ -92,3 +92,9 @@ Space Cadet was never released as open source,
 but it was decompiled/reverse-engineered by 
 k4zmu2a github.com/k4zmu2a/SpaceCadetPinball.
 The Atari port was done with the help of AI tools.
+
+My GitHub site:
+https://github.com/kimchipenguin/
+
+My website:
+https://www.mia-jaap.de/
