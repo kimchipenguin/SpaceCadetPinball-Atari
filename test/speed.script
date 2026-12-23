@@ -1,0 +1,8 @@
+wait 30
+debug m $466-$46a
+wait 20
+debug m $466-$46a
+down 0x1d
+key 0x10
+up 0x1d
+wait 3

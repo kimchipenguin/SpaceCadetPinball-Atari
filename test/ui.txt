@@ -1,0 +1,22 @@
+# P pauses, F8 options, F7 high scores.
+100 down p
+101 up p
+130 dump
+160 down p
+161 up p
+200 down f8
+201 up f8
+230 dump
+240 down down
+241 up down
+250 dump
+260 down esc
+261 up esc
+270 dump
+300 down f7
+301 up f7
+330 dump
+340 down return
+341 up return
+360 dump
+600 quit

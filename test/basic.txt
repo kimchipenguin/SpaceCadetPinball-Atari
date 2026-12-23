@@ -1,0 +1,218 @@
+# Start, launch the ball, flip a few times, nudge, pause. 1 frame = 1/60 s.
+100 down plunger
+160 up plunger
+300 down left
+310 up left
+330 down right
+345 up right
+400 down left
+400 down right
+420 up left
+420 up right
+500 down bumpleft
+510 up bumpleft
+600 down left
+612 up left
+700 down right
+715 up right
+800 down pause
+801 up pause
+900 down pause
+901 up pause
+1000 down left
+1010 up left
+1100 down right
+1110 up right
+1300 down left
+1306 up left
+1500 down right
+1520 up right
+1800 quit
+1 dump
+2 dump
+3 dump
+4 dump
+5 dump
+6 dump
+7 dump
+8 dump
+9 dump
+10 dump
+20 dump
+30 dump
+40 dump
+50 dump
+60 dump
+70 dump
+80 dump
+90 dump
+100 dump
+110 dump
+120 dump
+130 dump
+140 dump
+150 dump
+160 dump
+170 dump
+180 dump
+190 dump
+200 dump
+210 dump
+220 dump
+230 dump
+240 dump
+250 dump
+260 dump
+270 dump
+280 dump
+290 dump
+300 dump
+310 dump
+320 dump
+330 dump
+340 dump
+350 dump
+360 dump
+370 dump
+380 dump
+390 dump
+400 dump
+410 dump
+420 dump
+430 dump
+440 dump
+450 dump
+460 dump
+470 dump
+480 dump
+490 dump
+500 dump
+510 dump
+520 dump
+530 dump
+540 dump
+550 dump
+560 dump
+570 dump
+580 dump
+590 dump
+600 dump
+610 dump
+620 dump
+630 dump
+640 dump
+650 dump
+660 dump
+670 dump
+680 dump
+690 dump
+700 dump
+710 dump
+720 dump
+730 dump
+740 dump
+750 dump
+760 dump
+770 dump
+780 dump
+790 dump
+800 dump
+810 dump
+820 dump
+830 dump
+840 dump
+850 dump
+860 dump
+870 dump
+880 dump
+890 dump
+900 dump
+910 dump
+920 dump
+930 dump
+940 dump
+950 dump
+960 dump
+970 dump
+980 dump
+990 dump
+1000 dump
+1010 dump
+1020 dump
+1030 dump
+1040 dump
+1050 dump
+1060 dump
+1070 dump
+1080 dump
+1090 dump
+1100 dump
+1110 dump
+1120 dump
+1130 dump
+1140 dump
+1150 dump
+1160 dump
+1170 dump
+1180 dump
+1190 dump
+1200 dump
+1210 dump
+1220 dump
+1230 dump
+1240 dump
+1250 dump
+1260 dump
+1270 dump
+1280 dump
+1290 dump
+1300 dump
+1310 dump
+1320 dump
+1330 dump
+1340 dump
+1350 dump
+1360 dump
+1370 dump
+1380 dump
+1390 dump
+1400 dump
+1410 dump
+1420 dump
+1430 dump
+1440 dump
+1450 dump
+1460 dump
+1470 dump
+1480 dump
+1490 dump
+1500 dump
+1510 dump
+1520 dump
+1530 dump
+1540 dump
+1550 dump
+1560 dump
+1570 dump
+1580 dump
+1590 dump
+1600 dump
+1610 dump
+1620 dump
+1630 dump
+1640 dump
+1650 dump
+1660 dump
+1670 dump
+1680 dump
+1690 dump
+1700 dump
+1710 dump
+1720 dump
+1730 dump
+1740 dump
+1750 dump
+1760 dump
+1770 dump
+1780 dump
+1790 dump

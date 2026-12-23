@@ -1,0 +1,17 @@
+Third-party code
+================
+
+SpaceCadetPinball
+  The decompiled game this port is based on.
+  Copyright (c) 2020-2021 Andrey Muzychenko, MIT licence (see LICENSE).
+  https://github.com/k4zmu2a/SpaceCadetPinball  (commit cb9b7b8)
+
+CF-Lib
+  GEM dialog library, linked into PINBALL.PRG.
+  GNU Lesser General Public Licence 2.1 or later.
+  https://github.com/freemint/cflib  (commit ce57817, with the change in
+  patches/cflib-hidden-parents.patch)
+  To use a changed CF-Lib, rebuild the program from the source with
+  "make -f Makefile.atari".
+
+The game data of 3D Pinball for Windows is not part of this project.

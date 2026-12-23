@@ -1,0 +1,22 @@
+# Host test build of the port (macOS/Linux): same game code, headless platform.
+CXX = clang++
+CXXFLAGS = -std=c++11 -O2 -Wall -Wno-unused-variable -Wno-unused-private-field -Isrc
+OBJDIR = build/host
+SRCS = $(wildcard src/*.cpp) host/plat_host.cpp
+OBJS = $(patsubst %.cpp,$(OBJDIR)/%.o,$(notdir $(SRCS)))
+
+vpath %.cpp src host
+
+all: build/pinball_host
+
+build/pinball_host: $(OBJS)
+	$(CXX) -o $@ $^
+
+$(OBJDIR)/%.o: %.cpp src/*.h | $(OBJDIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJDIR):
+	mkdir -p $@
+
+clean:
+	rm -rf $(OBJDIR) build/pinball_host

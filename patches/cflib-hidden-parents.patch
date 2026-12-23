@@ -1,0 +1,76 @@
+diff --git a/fdeditva.c b/fdeditva.c
+index aec93d9..03f08ab 100644
+--- a/fdeditva.c
++++ b/fdeditva.c
+@@ -44,6 +44,34 @@
+ _WORD edit_valid(OBJECT *tree, _WORD obj)
+ {
+ 	return ((tree[obj].ob_flags & OF_EDITABLE) &&
+-		!((tree[obj].ob_flags & OF_HIDETREE) ||
++		!(obj_hidden(tree, obj) ||
+ 		  (tree[obj].ob_state & OS_DISABLED)));
+ }
++
++
++/*
++ * TRUE if <obj> or one of its parents is HIDETREE, i.e. the object is
++ * not on the screen (e.g. on a page of a tab dialog that is not shown).
++ * The parent is the object whose ob_tail is reached by following ob_next.
++ */
++_WORD obj_hidden(OBJECT *tree, _WORD obj)
++{
++	_WORD next;
++
++	while (obj > ROOT)
++	{
++		if (tree[obj].ob_flags & OF_HIDETREE)
++			return TRUE;
++		for (;;)
++		{
++			next = tree[obj].ob_next;
++			if (next < 0)
++				return FALSE;
++			if (tree[next].ob_tail == obj)
++				break;
++			obj = next;
++		}
++		obj = next;
++	}
++	return FALSE;
++}
+diff --git a/fdfindsc.c b/fdfindsc.c
+index d10875e..e0edb61 100644
+--- a/fdfindsc.c
++++ b/fdfindsc.c
+@@ -65,6 +65,10 @@ _WORD find_shortcut(OBJECT *tree, _WORD kstate, _WORD kreturn)
+ 		do
+ 		{
+ 			obj++;
++			/* objects that are not on the screen don't count, so the
++			   same letter can be used on every page of a tab dialog */
++			if (obj_hidden(tree, obj) || (tree[obj].ob_state & OS_DISABLED))
++				continue;
+ 			pos = get_magx_shortcut(tree, obj, &c);
+ 			if (pos != -1)
+ 			{
+@@ -80,7 +84,7 @@ _WORD find_shortcut(OBJECT *tree, _WORD kstate, _WORD kreturn)
+ 			}
+ 		} while (!(tree[obj].ob_flags & OF_LASTOB));
+ 	}
+-	if ((tree[ret].ob_flags & OF_HIDETREE) || (tree[ret].ob_state & OS_DISABLED))
++	if (ret != -1 && (obj_hidden(tree, ret) || (tree[ret].ob_state & OS_DISABLED)))
+ 		ret = -1;
+ 	return ret;
+ }
+diff --git a/intern.h b/intern.h
+index aaf770f..deb749c 100644
+--- a/intern.h
++++ b/intern.h
+@@ -89,6 +89,7 @@ CICON *fix_cicon(CICONBLK *cicnblk, _WORD screen_planes, _WORD handle);
+ #define FMD_FORWARD	2
+ 
+ _WORD edit_valid(OBJECT *tree, _WORD obj);
++_WORD obj_hidden(OBJECT *tree, _WORD obj);
+ _WORD find_edit(OBJECT *tree, _WORD obj, _WORD mode);
+ _WORD cf_objc_find(OBJECT *tree, _WORD start, _WORD depth, _WORD x, _WORD y);
+ _WORD find_shortcut(OBJECT *tree, _WORD kstate, _WORD kreturn);

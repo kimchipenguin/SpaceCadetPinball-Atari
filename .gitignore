@@ -1,0 +1,11 @@
+.DS_Store
+# build output and test images (they hold copies of the game data)
+/build/
+/dist/
+# Microsoft's game files: never commit them
+/data/
+*.DAT
+*.dat
+/*.png
+__pycache__/
+*.pyc

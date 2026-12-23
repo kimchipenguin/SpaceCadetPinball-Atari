@@ -1,0 +1,45 @@
+wait 26
+pad 128
+wait 0.3
+debug m $3f0-$3f2
+pad 0
+wait 4
+pad 128
+wait 1.5
+pad 0
+wait 1.5
+shot
+pad 1
+wait 0.3
+shot
+pad 0
+pad 64
+wait 0.3
+shot
+pad 0
+wait 0.5
+pad 32
+wait 0.1
+pad 0
+wait 0.05
+shot
+wait 1
+pad 16
+wait 0.3
+pad 0
+wait 1
+shot
+pad 16
+wait 0.3
+pad 0
+wait 1
+shot
+pad 768
+wait 0.3
+pad 0
+wait 1.5
+shot
+down 0x1d
+key 0x10
+up 0x1d
+wait 3

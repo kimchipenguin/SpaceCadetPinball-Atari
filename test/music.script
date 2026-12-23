@@ -1,0 +1,9 @@
+wait 40
+key 0x19
+wait 3
+key 0x19
+wait 15
+down 0x1d
+key 0x10
+up 0x1d
+wait 4

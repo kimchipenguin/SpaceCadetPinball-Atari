@@ -1,0 +1,28 @@
+# Reference harness: the unmodified game (src.orig) with a scripted main loop.
+# Needs SDL2 + SDL2_mixer (Homebrew). Run with SDL_VIDEODRIVER=dummy.
+CXX = clang++
+ORIG = src.orig/SpaceCadetPinball
+OBJDIR = build/ref
+CXXFLAGS = -std=c++11 -O2 -w -I/opt/homebrew/include/SDL2 -I$(ORIG) -include tools/refcompat.h
+SRCS = $(filter-out $(ORIG)/winmain.cpp,$(wildcard $(ORIG)/*.cpp))
+OBJS = $(patsubst $(ORIG)/%.cpp,$(OBJDIR)/%.o,$(SRCS)) $(OBJDIR)/winmain_ref.o $(OBJDIR)/port.o
+
+all: build/pinball_ref
+
+build/pinball_ref: $(OBJS)
+	$(CXX) -o $@ $^ -L/opt/homebrew/lib -lSDL2 -lSDL2_mixer
+
+$(OBJDIR)/%.o: $(ORIG)/%.cpp | $(OBJDIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJDIR)/winmain_ref.cpp: $(ORIG)/winmain.cpp tools/make_ref_winmain.py | $(OBJDIR)
+	python3 tools/make_ref_winmain.py $< $@
+
+$(OBJDIR)/winmain_ref.o: $(OBJDIR)/winmain_ref.cpp host/keys_host.h
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJDIR)/port.o: src/port.cpp
+	$(CXX) -std=c++11 -O2 -c $< -o $@
+
+$(OBJDIR):
+	mkdir -p $@

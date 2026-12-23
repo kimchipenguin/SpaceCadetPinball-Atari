@@ -1,0 +1,61 @@
+# Falcon build (68030 + 68882 FPU, also CT60 and ARAnyM): no SDL, plain TOS program.
+CROSS = /opt/cross-mint/bin/m68k-atari-mint-
+CXX = $(CROSS)g++
+CPU = -m68020-60
+CXXFLAGS = $(CPU) -std=gnu++11 -O2 -fomit-frame-pointer -DNDEBUG -Wall \
+	-Wno-unused-variable -Wno-unused-but-set-variable -Wno-sign-compare -Isrc
+OBJDIR = build/atari
+SRCS = $(wildcard src/*.cpp) $(wildcard atari/*.cpp)
+OBJS = $(patsubst %.cpp,$(OBJDIR)/%.o,$(notdir $(SRCS))) $(OBJDIR)/ikbd_hook.o $(OBJDIR)/c2p_row.o $(OBJDIR)/shift_row.o $(OBJDIR)/midi_irq.o
+PRG = build/PINBALL.PRG
+
+vpath %.cpp src atari
+
+all: $(PRG)
+
+$(PRG): $(OBJS)
+	$(CXX) $(CPU) -o $@ $^ -lcflib -lgem -lm
+	$(CROSS)strip $@
+
+$(OBJDIR)/%.o: %.cpp src/*.h atari/*.h | $(OBJDIR)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJDIR)/%.o: atari/%.S | $(OBJDIR)
+	$(CXX) $(CPU) -c $< -o $@
+
+$(OBJDIR):
+	mkdir -p $@
+
+clean:
+	rm -rf $(OBJDIR) $(PRG)
+
+# dist/: the program, the manuals and the game data from data/ (Microsoft's files from
+# the Windows copy: for own use, not for passing on).
+dist: $(PRG)
+	mkdir -p dist
+	python3 tools/make_docs.py
+	cp $(PRG) dist/
+	rm -f dist/PINBALL.DAT dist/PINBALL.MID dist/SOUND*.WAV dist/DATA/PINBALL.WAV
+	mkdir -p dist/DATA
+	cp data/PINBALL.DAT data/PINBALL.MID data/SOUND*.WAV $(wildcard data/PINBALL.WAV) dist/DATA/
+
+# The zip for a GitHub release: program, manual and licences, no game data.
+VERSION = 1.0
+REL = build/release
+ZIP = SpaceCadet-Falcon-$(VERSION).zip
+release: $(PRG)
+	rm -rf build/release
+	mkdir -p $(REL)/pkg/DATA
+	cp $(PRG) README.TXT LICENSE THIRD-PARTY.txt $(REL)/pkg/
+	printf 'Copy PINBALL.DAT, PINBALL.MID and the\r\nSOUND*.WAV files of your own Windows\r\ncopy into this folder.\r\n' > $(REL)/pkg/DATA/DATA.TXT
+	cd $(REL)/pkg && zip -q -r -X ../$(ZIP) PINBALL.PRG README.TXT LICENSE THIRD-PARTY.txt DATA
+	@echo $(REL)/$(ZIP)
+
+.PHONY: all clean dist release
+
+# Test variant: Jaguar pad A simulated from the word at $$3F0 (tools/hatari_run.sh "pad").
+padtest: build/padtest/PINBALL.PRG
+build/padtest/PINBALL.PRG: $(filter-out $(OBJDIR)/plat_atari.o,$(OBJS)) atari/plat_atari.cpp
+	mkdir -p build/padtest
+	$(CXX) $(CXXFLAGS) -DTEST_PAD -c atari/plat_atari.cpp -o build/padtest/plat_atari.o
+	$(CXX) $(CPU) -o $@ $(filter-out $(OBJDIR)/plat_atari.o,$(OBJS)) build/padtest/plat_atari.o -lcflib -lgem -lm
