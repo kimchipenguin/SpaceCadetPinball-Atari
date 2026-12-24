@@ -206,13 +206,13 @@ namespace
 				if (prevDown[sc])
 					Push(PlatEvent::KeyUp, sc, 0);
 				Push(PlatEvent::KeyDown, sc, AsciiFor(sc));
-				if (!down)
-					Push(PlatEvent::KeyUp, sc, 0);
+				// Already let go again: the release comes with the next picture. Both at once
+				// would leave the flipper where it is, as no physics step lies between them.
+				prevDown[sc] = true;
+				continue;
 			}
-			else if (prevDown[sc] && !down)
-			{
+			if (prevDown[sc] && !down)
 				Push(PlatEvent::KeyUp, sc, 0);
-			}
 			prevDown[sc] = down;
 		}
 		// The keys also went into the BIOS buffer; empty it. Not while the game's window

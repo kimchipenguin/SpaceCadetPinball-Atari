@@ -286,6 +286,7 @@ namespace
 		case 0x36: return "Right Shift";
 		case 0x38: return "Alternate";
 		case 0x39: return "Space";
+		case 0x3a: return "Caps Lock";
 		case 0x47: return "Clr/Home";
 		case 0x48: return "Up";
 		case 0x4b: return "Left";
@@ -324,7 +325,7 @@ namespace
 	char field[6][16];
 	int work[6], standard[6];
 	int capture = -1;          // field waiting for its new key
-	long startShift;
+	long startShift, startCaps; // Kbshift when a key was asked for
 	bool accepted;
 	WDIALOG* keyDialog;
 	WDIALOG* aboutDialog;
@@ -369,6 +370,7 @@ namespace
 			Assign(-1);
 			capture = object - FIELDS;
 			startShift = Kbshift(-1);
+			startCaps = startShift & 0x10;
 			snprintf(field[capture], sizeof field[capture], "press...");
 			redraw_wdobj(keyDialog, static_cast<short>(object));
 			return 0;
@@ -452,7 +454,7 @@ namespace
 			"Atari port by Mia Jaap + Claude",
 			"",
 			"Table by Cinematronics + Maxis",
-			"Version 1.0",
+			"Version 1.1",
 		};
 		static char empty[] = "";
 		const int w = 48 * charW, h = charH * 13, textY = charH;
@@ -818,6 +820,8 @@ void gemui::Tick()
 		Assign(0x1d);
 	else if (pressed & 8)
 		Assign(0x38);
+	else if ((shift & 0x10) != startCaps) // Caps Lock switches its bit at each press
+		Assign(0x3a);
 }
 
 void gemui::Exit()

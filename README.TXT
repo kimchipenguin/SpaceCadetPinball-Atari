@@ -35,10 +35,11 @@ How to play
 Table:
 Z          left flipper
 / or -     right flipper
-Space      plunger (hold, release)
-X          nudge left
-.          nudge right
-Up         nudge up
+Shift      left / right flipper
+Down       plunger (hold, release)
+Alternate  nudge left (or X)
+Caps Lock  nudge right (or .)
+Space      nudge up (or Up)
 
 Game:
 F2         new game

@@ -2,7 +2,9 @@
 CROSS = /opt/cross-mint/bin/m68k-atari-mint-
 CXX = $(CROSS)g++
 CPU = -m68020-60
-CXXFLAGS = $(CPU) -std=gnu++11 -O2 -fomit-frame-pointer -DNDEBUG -Wall \
+# -fexcess-precision=standard: round float results to float, as the PC does. With the
+# FPU's 80-bit registers kept, the ball could fall through a flipper and block it.
+CXXFLAGS = $(CPU) -fexcess-precision=standard -std=gnu++11 -O2 -fomit-frame-pointer -DNDEBUG -Wall \
 	-Wno-unused-variable -Wno-unused-but-set-variable -Wno-sign-compare -Isrc
 OBJDIR = build/atari
 SRCS = $(wildcard src/*.cpp) $(wildcard atari/*.cpp)
@@ -40,7 +42,7 @@ dist: $(PRG)
 	cp data/PINBALL.DAT data/PINBALL.MID data/SOUND*.WAV $(wildcard data/PINBALL.WAV) dist/DATA/
 
 # The zip for a GitHub release: program, manual and licences, no game data.
-VERSION = 1.0
+VERSION = 1.1
 REL = build/release
 ZIP = SpaceCadet-Falcon-$(VERSION).zip
 release: $(PRG)
@@ -52,6 +54,13 @@ release: $(PRG)
 	@echo $(REL)/$(ZIP)
 
 .PHONY: all clean dist release
+
+# Flipper regression test, see test/stall.cpp.
+stalltest: build/stall/PINBALL.PRG
+build/stall/PINBALL.PRG: $(OBJS) test/stall.cpp test/stall_cases.h
+	mkdir -p build/stall
+	$(CXX) $(CXXFLAGS) -w -c test/stall.cpp -o build/stall/stall.o
+	$(CXX) $(CPU) -o $@ $(OBJS) build/stall/stall.o -lcflib -lgem -lm
 
 # Test variant: Jaguar pad A simulated from the word at $$3F0 (tools/hatari_run.sh "pad").
 padtest: build/padtest/PINBALL.PRG

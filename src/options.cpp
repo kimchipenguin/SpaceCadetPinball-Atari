@@ -39,29 +39,29 @@ optionsStruct options::Options
 		{
 			"Plunger key",
 			Msg::KEYMAPPER_Plunger,
-			{InputTypes::Keyboard, KEY_SPACE},
+			{InputTypes::Keyboard, KEY_DOWN},
 			{},
 			{InputTypes::GameController, PAD_C}, // Port: Jaguar pad
 		},
 		{
 			"Left Table Bump key",
 			Msg::KEYMAPPER_BumpLeft,
-			{InputTypes::Keyboard, KEY_X},
-			{},
+			{InputTypes::Keyboard, KEY_ALT},
+			{InputTypes::Keyboard, KEY_X}, // Port 1.1: the 1.0 key still works
 			{}
 		},
 		{
 			"Right Table Bump key",
 			Msg::KEYMAPPER_BumpRight,
-			{InputTypes::Keyboard, KEY_PERIOD},
-			{},
+			{InputTypes::Keyboard, KEY_CAPSLOCK},
+			{InputTypes::Keyboard, KEY_PERIOD}, // Port 1.1: the 1.0 key still works
 			{}
 		},
 		{
 			"Bottom Table Bump key",
 			Msg::KEYMAPPER_BumpBottom,
-			{InputTypes::Keyboard, KEY_UP},
-			{},
+			{InputTypes::Keyboard, KEY_SPACE},
+			{InputTypes::Keyboard, KEY_UP}, // Port 1.1: the 1.0 key still works
 			{InputTypes::GameController, PAD_A}, // Port: Jaguar pad
 		},
 		{
@@ -368,6 +368,15 @@ std::vector<GameBindings> options::MapGameInput(GameInput key)
 			}
 		}
 	}
+	// Port 1.1: the Shift keys work the flippers as well, unless one is bound to
+	// something else in the player controls.
+	if (result.empty() && key.Type == InputTypes::Keyboard)
+	{
+		if (key.Value == KEY_LSHIFT)
+			result.push_back(GameBindings::LeftFlipper);
+		else if (key.Value == KEY_RSHIFT)
+			result.push_back(GameBindings::RightFlipper);
+	}
 	return result;
 }
 
@@ -403,6 +412,30 @@ void options::PostProcessOptions()
 	for (auto& key : Options.Key)
 		if (key.Inputs[2].Type == InputTypes::None && key.Defaults[2].Type != InputTypes::None)
 			key.Inputs[2] = key.Defaults[2];
+	// Port 1.1: new keys for the plunger (Down) and the nudges (Alt, Caps Lock, Space).
+	// A PINBALL.INI from 1.0 moves over once; keys the player had changed stay.
+	if (get_int("Key Layout", 1) < 2)
+	{
+		// The plunger first: it has to free Space for the nudge.
+		const std::pair<GameBindings, int> moved[] = {
+			{GameBindings::Plunger, KEY_SPACE}, {GameBindings::LeftTableBump, KEY_X},
+			{GameBindings::RightTableBump, KEY_PERIOD}, {GameBindings::BottomTableBump, KEY_UP}};
+		for (const auto& entry : moved)
+		{
+			auto& control = Options.Key[~entry.first];
+			const auto wanted = control.Defaults[0];
+			bool taken = false;
+			for (auto& other : Options.Key)
+				if (&other != &control && other.Inputs[0] == wanted)
+					taken = true;
+			if (control.Inputs[0] == GameInput(InputTypes::Keyboard, entry.second) && !taken)
+			{
+				control.Inputs[0] = wanted;
+				control.Inputs[1] = control.Defaults[1];
+			}
+		}
+		set_int("Key Layout", 2);
+	}
 	translations::SetCurrentLanguage(Options.Language.V.c_str());
 	winmain::UpdateFrameRate();
 }

@@ -19,8 +19,10 @@ The game looks in `DATA\` first, then in the current folder. PINBALL.INI stays n
 | --- | --- |
 | Z | left flipper |
 | / or - | right flipper |
-| Space | plunger |
-| X / . / Up | nudge left / right / up |
+| left / right Shift | left / right flipper |
+| Down | plunger |
+| Alternate / Caps Lock / Space | nudge left / right / up |
+| X / . / Up | the same nudges (the 1.0 keys) |
 | F2 | new game |
 | P or F3 | pause |
 | F5 | sound on/off |
@@ -120,6 +122,9 @@ Test builds on the Mac (clang, Homebrew SDL2 only for the reference):
   and B flippers, A nudge (tilts: each rig command takes ~0.2 s), Pause on/off and * + #
   new game. PROFILE.TXT says whether pads are read and which bits were seen; the normal
   build in Hatari without a pad sees none. No real pad tested.
+* **Float precision**: built with `-fexcess-precision=standard`. With results kept in
+  the FPU's 80-bit registers the ball could sink into a flipper, which then stayed down
+  (found with a log from a real Falcon; regression test `test/stall.cpp`).
 * **Nudge**: the table is not redrawn (that took about half a second). Each screen
   line has a spare 16-pixel group and there are 4 spare rows above and below, all
   black. A nudge moves the shown picture through the screen address

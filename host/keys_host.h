@@ -10,8 +10,8 @@ struct HostKeyName
 };
 
 static const HostKeyName HostKeys[] = {
-	{"left", 0x2c, 'z'}, {"right", 0x35, '/'}, {"minus", 0x0c, '-'}, {"plunger", 0x39, ' '},
-	{"bumpleft", 0x2d, 'x'}, {"bumpright", 0x34, '.'}, {"bumpup", 0x48, 0},
+	{"left", 0x2c, 'z'}, {"right", 0x35, '/'}, {"minus", 0x0c, '-'}, {"plunger", 0x50, 0},
+	{"bumpleft", 0x38, 0}, {"bumpright", 0x3a, 0}, {"bumpup", 0x39, ' '},
 	{"newgame", 0x3c, 0}, {"pause", 0x3d, 0}, {"p", 0x19, 'p'},
 	{"f7", 0x41, 0}, {"f8", 0x42, 0}, {"help", 0x62, 0}, {"esc", 0x01, 27},
 	{"return", 0x1c, 13}, {"backspace", 0x0e, 8}, {"ctrl", 0x1d, 0},
